@@ -1,0 +1,13 @@
+$ make demo
+[Make command echo omitted; application output below is unchanged.]
+Generated fixture; expected exit=1 because TRUNCATED and MALFORMED records are included.
+record=0 offset=24 seconds=1 fraction=123 captured=100 original=100 class=TCP ethertype=0x0800 reason=tcp_header source=198.51.100.10 destination=203.0.113.20 ip_header=20 ip_total=86 ip_protocol=6 source_port=12000 destination_port=443 tcp_header=20 tcp_flags=0x02
+record=1 offset=140 seconds=1 fraction=123 captured=88 original=88 class=UDP ethertype=0x0800 reason=udp_header source=198.51.100.10 destination=203.0.113.20 ip_header=20 ip_total=74 ip_protocol=17 source_port=12000 destination_port=53 udp_length=54
+record=2 offset=244 seconds=1 fraction=123 captured=35 original=35 class=FRAGMENT ethertype=0x0800 reason=ipv4_fragment source=198.51.100.10 destination=203.0.113.20 ip_header=20 ip_total=21 ip_protocol=6
+record=3 offset=295 seconds=1 fraction=123 captured=54 original=54 class=UNSUPPORTED ethertype=0x86dd reason=ethernet_type
+record=4 offset=365 seconds=1 fraction=123 captured=54 original=100 class=TRUNCATED ethertype=0x0800 reason=ipv4_payload_capture_short source=198.51.100.10 destination=203.0.113.20 ip_header=20 ip_total=86 ip_protocol=6
+record=5 offset=435 seconds=1 fraction=123 captured=42 original=42 class=MALFORMED ethertype=0x0800 reason=udp_length source=198.51.100.10 destination=203.0.113.20 ip_header=20 ip_total=28 ip_protocol=17
+pcap=2.4 byte_order=little precision=microseconds snaplen=65535 records=6 captured_bytes=373 original_bytes=419
+TCP=1 UDP=1 FRAGMENT=1 UNSUPPORTED=1 TRUNCATED=1 MALFORMED=1
+
+Demo driver exit: 0. Inspector exit: 1 (expected reportable negative packets).

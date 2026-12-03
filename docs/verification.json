@@ -1,0 +1,98 @@
+{
+  "project": 49,
+  "title": "Network Protocol Inspector",
+  "verification_date": "2026-12-02",
+  "scope": "Local macOS verification; published SHA and matching Linux CI are verified separately during release.",
+  "platform": "macOS-26.7.4-arm64-arm-64bit",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "python": "Python 3.10.11",
+  "checks": {
+    "normal_build": "PASS",
+    "debug_build": "PASS",
+    "unit_tests": "PASS",
+    "cli_tests": "PASS",
+    "asan": "PASS",
+    "ubsan": "PASS",
+    "static_analysis": "PASS",
+    "demo": "PASS"
+  },
+  "tests": {
+    "unit_cases": 13,
+    "unit_assertions": 58501,
+    "cli_methods": 17,
+    "skipped": 0,
+    "deterministic_parser_mutations": 3000,
+    "raw_packet_decodes_in_mutation_loop": 3000,
+    "seeded_cli_mutations": 24
+  },
+  "coverage": {
+    "tool": "LLVM llvm-profdata/llvm-cov",
+    "scope": [
+      "src/inspector.c",
+      "src/main.c"
+    ],
+    "test_sources_excluded": true,
+    "includes_fault_instrumented_cli": true,
+    "lines": {
+      "count": 397,
+      "covered": 392,
+      "percent": 98.74055415617129
+    },
+    "branches": {
+      "count": 224,
+      "covered": 210,
+      "notcovered": 14,
+      "percent": 93.75
+    },
+    "functions": {
+      "count": 13,
+      "covered": 13,
+      "percent": 100
+    }
+  },
+  "sanitizers": {
+    "address": "All 13 unit cases and 17 CLI methods passed in separate AddressSanitizer build.",
+    "undefined": "All 13 unit cases and 17 CLI methods passed with undefined behavior recovery disabled.",
+    "thread": "Not applicable: single-threaded application."
+  },
+  "static_analysis": {
+    "command": "make analyze",
+    "exit_status": 0,
+    "diagnostics": 0,
+    "limit": "A bounded static-analysis observation, not a proof of correctness."
+  },
+  "limits": {
+    "file_bytes": 16777216,
+    "records": 4096,
+    "captured_bytes_per_record": 65535
+  },
+  "demo": {
+    "command": "make demo",
+    "driver_exit": 0,
+    "inspector_exit": 1,
+    "explanation": "Generated fixture intentionally contains one packet in each of six exclusive classes, including TRUNCATED and MALFORMED."
+  },
+  "raw_logs": [
+    "build/release-evidence/initial-build.log",
+    "build/release-evidence/normal-debug.log",
+    "build/release-evidence/test.log",
+    "build/release-evidence/asan.log",
+    "build/release-evidence/ubsan.log",
+    "build/release-evidence/coverage.log",
+    "build/release-evidence/analyze.log",
+    "build/release-evidence/demo.log"
+  ],
+  "limitations": [
+    "Only classic PCAP 2.4 with exact Ethernet link word 1.",
+    "Checksums, option contents, fragment geometry and TCP state are not validated.",
+    "No live capture, networking, payload output, reassembly or IPv6 decoding.",
+    "Stable caller-owned files and immutable parser input are required.",
+    "No standard-library C dependency vulnerability audit is claimed."
+  ],
+  "learning": {
+    "documentationReviewed": false,
+    "personalWalkthrough": false,
+    "independentChange": false
+  },
+  "reserved_challenge": "Bounded IPv6 fixed-header decoding with documented unsupported extension-header behavior; unimplemented."
+}
